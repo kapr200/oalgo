@@ -114,24 +114,28 @@
                 </div>
 
                 <div class="flex flex-wrap items-end gap-2">
-                    <button id="btn-shuffle" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold rounded-xl transition flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                    <button id="btn-shuffle" type="button" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-sm font-semibold rounded-xl transition flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 cursor-pointer" title="Zamíchá pořadí otázek">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                         Zamíchat otázky
                     </button>
-                    <button id="btn-only-wrong" class="px-4 py-2.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-sm font-semibold rounded-xl transition flex items-center gap-1.5 border border-amber-200 dark:border-amber-800 cursor-pointer">
+                    <button id="btn-shuffle-options" type="button" class="px-4 py-2.5 bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/60 dark:hover:bg-teal-900/60 text-teal-800 dark:text-teal-300 text-sm font-semibold rounded-xl transition flex items-center gap-1.5 border border-teal-200 dark:border-teal-800 cursor-pointer" title="Zamíchá pořadí odpovědí A–D u všech otázek">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                        Zamíchat odpovědi
+                    </button>
+                    <button id="btn-only-wrong" type="button" class="px-4 py-2.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-sm font-semibold rounded-xl transition flex items-center gap-1.5 border border-amber-200 dark:border-amber-800 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                         Procvičit jen chyby
                     </button>
-                    <button id="btn-reset" class="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-sm font-semibold rounded-xl transition flex items-center gap-1.5 border border-rose-200 dark:border-rose-800 cursor-pointer">
+                    <button id="btn-reset" type="button" class="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-sm font-semibold rounded-xl transition flex items-center gap-1.5 border border-rose-200 dark:border-rose-800 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                         Vynulovat pokrok
                     </button>
                 </div>
             </div>
 
-            <!-- Režim zobrazení -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm">
-                <div class="flex items-center gap-4">
+            <!-- Režim zobrazení a nastavení míchání odpovědí -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-4">
                     <label class="inline-flex items-center gap-2 cursor-pointer">
                         <input type="radio" name="view-mode" value="single" checked class="text-[#17A2A0] focus:ring-[#17A2A0]">
                         <span class="font-medium text-slate-700 dark:text-slate-300">Po jedné otázce (Karty — šipky ← →)</span>
@@ -139,6 +143,10 @@
                     <label class="inline-flex items-center gap-2 cursor-pointer">
                         <input type="radio" name="view-mode" value="list" class="text-[#17A2A0] focus:ring-[#17A2A0]">
                         <span class="font-medium text-slate-700 dark:text-slate-300">Všechny otázky pod sebou (Seznam)</span>
+                    </label>
+                    <label class="inline-flex items-center gap-2 cursor-pointer pl-0 sm:pl-3 sm:border-l border-slate-200 dark:border-slate-700">
+                        <input id="toggle-shuffle-options" type="checkbox" checked class="rounded text-[#17A2A0] focus:ring-[#17A2A0]">
+                        <span class="font-medium text-slate-700 dark:text-slate-300">Automaticky míchat odpovědi (A–D)</span>
                     </label>
                 </div>
                 <span id="filter-count-badge" class="bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2.5 py-1 rounded-lg font-semibold text-xs">
@@ -155,13 +163,13 @@
 
             <!-- Navigace mezi otázkami -->
             <div class="flex items-center justify-between gap-3">
-                <button id="btn-prev" class="px-5 py-3 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-slate-800 dark:text-slate-100 font-semibold rounded-xl border border-slate-300 dark:border-slate-700 shadow-sm transition flex items-center gap-2 cursor-pointer">
+                <button id="btn-prev" type="button" class="px-5 py-3 bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-slate-800 dark:text-slate-100 font-semibold rounded-xl border border-slate-300 dark:border-slate-700 shadow-sm transition flex items-center gap-2 cursor-pointer">
                     ← Předchozí
                 </button>
                 <span id="single-progress-text" class="text-sm font-bold text-slate-600 dark:text-slate-300">
                     Otázka 1 z 170
                 </span>
-                <button id="btn-next" class="px-5 py-3 bg-[#0B2545] hover:bg-[#13315C] dark:bg-teal-600 dark:hover:bg-teal-500 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
+                <button id="btn-next" type="button" class="px-5 py-3 bg-[#0B2545] hover:bg-[#13315C] dark:bg-teal-600 dark:hover:bg-teal-500 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
                     Další →
                 </button>
             </div>
@@ -2302,14 +2310,18 @@
             currentTopic: "all",
             onlyWrong: false,
             viewMode: "single", // "single" nebo "list"
+            shuffleOptionsEnabled: true,
+            optionOrders: {}, // { [questionId]: [origIdx0, origIdx1, origIdx2, origIdx3] }
             filteredQuestions: [...QUESTIONS_DB],
             currentIndex: 0,
-            userAnswers: {} // { [questionId]: selectedOptionIndex }
+            userAnswers: {} // { [questionId]: originalOptionIndex }
         };
 
         // DOM elementy
         const topicSelect = document.getElementById("topic-select");
         const btnShuffle = document.getElementById("btn-shuffle");
+        const btnShuffleOptions = document.getElementById("btn-shuffle-options");
+        const toggleShuffleOptions = document.getElementById("toggle-shuffle-options");
         const btnOnlyWrong = document.getElementById("btn-only-wrong");
         const btnReset = document.getElementById("btn-reset");
         const btnTheme = document.getElementById("btn-theme");
@@ -2328,6 +2340,46 @@
         const statAnswered = document.getElementById("stat-answered");
         const statTotal = document.getElementById("stat-total");
         const statAccuracy = document.getElementById("stat-accuracy");
+
+        // Fisher-Yates zamíchání pole
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Uložení pořadí odpovědí do localStorage
+        function saveOptionOrders() {
+            try {
+                localStorage.setItem("web_app_quiz_option_orders_v1", JSON.stringify(state.optionOrders));
+            } catch (e) {}
+        }
+
+        // Vygenerování / získání pořadí odpovědí pro konkrétní otázku
+        function getOptionOrder(q, forceReshuffle = false) {
+            const baseOrder = q.options.map((_, idx) => idx);
+            if (!state.shuffleOptionsEnabled) {
+                return baseOrder;
+            }
+            if (!forceReshuffle && Array.isArray(state.optionOrders[q.id]) && state.optionOrders[q.id].length === q.options.length) {
+                return state.optionOrders[q.id];
+            }
+            const shuffled = shuffleArray(baseOrder);
+            state.optionOrders[q.id] = shuffled;
+            return shuffled;
+        }
+
+        // Zamíchání odpovědí u všech otázek (nebo jen aktuálního filtru)
+        function reshuffleAllOptions(onlyFiltered = false) {
+            const targetList = onlyFiltered ? state.filteredQuestions : QUESTIONS_DB;
+            targetList.forEach(q => {
+                state.optionOrders[q.id] = shuffleArray(q.options.map((_, idx) => idx));
+            });
+            saveOptionOrders();
+        }
 
         // Synchronizace ikony a popisku tlačítka tmavého režimu
         function syncThemeButton() {
@@ -2355,8 +2407,23 @@
                 if (saved) {
                     state.userAnswers = JSON.parse(saved);
                 }
+                const savedOrders = localStorage.getItem("web_app_quiz_option_orders_v1");
+                if (savedOrders) {
+                    state.optionOrders = JSON.parse(savedOrders);
+                }
+                const savedShuffleFlag = localStorage.getItem("web_app_quiz_shuffle_options_v1");
+                if (savedShuffleFlag !== null) {
+                    state.shuffleOptionsEnabled = savedShuffleFlag === "true";
+                }
             } catch (e) {
                 console.warn("Nelze načíst uložený stav:", e);
+            }
+
+            toggleShuffleOptions.checked = state.shuffleOptionsEnabled;
+
+            // Při prvním spuštění (pokud ještě není uložené pořadí) zamícháme odpovědi
+            if (state.shuffleOptionsEnabled && Object.keys(state.optionOrders).length === 0) {
+                reshuffleAllOptions(false);
             }
 
             syncThemeButton();
@@ -2378,13 +2445,29 @@
             });
 
             btnShuffle.addEventListener("click", () => {
-                const arr = [...state.filteredQuestions];
-                for (let i = arr.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [arr[i], arr[j]] = [arr[j], arr[i]];
-                }
-                state.filteredQuestions = arr;
+                state.filteredQuestions = shuffleArray(state.filteredQuestions);
                 state.currentIndex = 0;
+                render();
+            });
+
+            btnShuffleOptions.addEventListener("click", () => {
+                state.shuffleOptionsEnabled = true;
+                toggleShuffleOptions.checked = true;
+                try {
+                    localStorage.setItem("web_app_quiz_shuffle_options_v1", "true");
+                } catch (e) {}
+                reshuffleAllOptions(true);
+                render();
+            });
+
+            toggleShuffleOptions.addEventListener("change", (e) => {
+                state.shuffleOptionsEnabled = e.target.checked;
+                try {
+                    localStorage.setItem("web_app_quiz_shuffle_options_v1", String(state.shuffleOptionsEnabled));
+                } catch (e) {}
+                if (state.shuffleOptionsEnabled) {
+                    reshuffleAllOptions(false);
+                }
                 render();
             });
 
@@ -2402,6 +2485,7 @@
                 try {
                     localStorage.removeItem("web_app_quiz_progress_v2");
                 } catch (e) {}
+                reshuffleAllOptions(false);
                 applyFilter();
                 updateStats();
             });
@@ -2478,11 +2562,11 @@
             render();
         }
 
-        // Zpracování kliknutí na odpověď
-        function handleAnswer(questionId, optionIndex) {
+        // Zpracování kliknutí na odpověď (ukládá původní index odpovědi)
+        function handleAnswer(questionId, originalOptionIndex) {
             if (state.userAnswers[questionId] !== undefined) return;
 
-            state.userAnswers[questionId] = optionIndex;
+            state.userAnswers[questionId] = originalOptionIndex;
             try {
                 localStorage.setItem("web_app_quiz_progress_v2", JSON.stringify(state.userAnswers));
             } catch (e) {}
@@ -2491,9 +2575,14 @@
             render();
         }
 
-        // Možnost zkusit konkrétní otázku znovu
+        // Možnost zkusit konkrétní otázku znovu (a případně nově zamíchat její odpovědi)
         function retryQuestion(questionId) {
             delete state.userAnswers[questionId];
+            const q = QUESTIONS_DB.find(item => item.id === questionId);
+            if (q && state.shuffleOptionsEnabled) {
+                state.optionOrders[q.id] = shuffleArray(q.options.map((_, idx) => idx));
+                saveOptionOrders();
+            }
             try {
                 localStorage.setItem("web_app_quiz_progress_v2", JSON.stringify(state.userAnswers));
             } catch (e) {}
@@ -2537,8 +2626,13 @@
             const userChoice = state.userAnswers[q.id];
             const isAnswered = userChoice !== undefined;
             const letters = ["A", "B", "C", "D"];
+            const order = getOptionOrder(q, false);
 
-            const optionsHTML = q.options.map((opt, idx) => {
+            const displayedCorrectLetterIndex = order.indexOf(q.correct);
+            const displayedCorrectLetter = letters[displayedCorrectLetterIndex >= 0 ? displayedCorrectLetterIndex : q.correct];
+
+            const optionsHTML = order.map((origIdx, displayIdx) => {
+                const opt = q.options[origIdx];
                 let btnClasses = "w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 ";
                 let badgeClasses = "w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 ";
 
@@ -2547,10 +2641,10 @@
                     badgeClasses += "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
                 } else {
                     btnClasses += "cursor-default ";
-                    if (idx === q.correct) {
+                    if (origIdx === q.correct) {
                         btnClasses += "border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-100 font-medium";
                         badgeClasses += "bg-emerald-600 text-white";
-                    } else if (idx === userChoice && idx !== q.correct) {
+                    } else if (origIdx === userChoice && origIdx !== q.correct) {
                         btnClasses += "border-rose-500 bg-rose-50/80 dark:bg-rose-950/60 text-rose-950 dark:text-rose-100";
                         badgeClasses += "bg-rose-600 text-white";
                     } else {
@@ -2562,10 +2656,10 @@
                 return `
                     <button 
                         type="button" 
-                        onclick="handleAnswer(${q.id}, ${idx})" 
+                        onclick="handleAnswer(${q.id}, ${origIdx})" 
                         ${isAnswered ? "disabled" : ""}
                         class="${btnClasses}">
-                        <span class="${badgeClasses}">${letters[idx]}</span>
+                        <span class="${badgeClasses}">${letters[displayIdx]}</span>
                         <span class="leading-relaxed text-sm sm:text-base">${formatText(opt)}</span>
                     </button>
                 `;
@@ -2577,13 +2671,13 @@
                 const boxStyle = isCorrect 
                     ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-100" 
                     : "bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-100";
-                const statusTitle = isCorrect ? "✓ Správně!" : `✗ Chyba — správná odpověď je ${letters[q.correct]}`;
+                const statusTitle = isCorrect ? "✓ Správně!" : `✗ Chyba — správná odpověď je ${displayedCorrectLetter}`;
 
                 explanationHTML = `
                     <div class="mt-5 p-4 rounded-xl border ${boxStyle} text-sm leading-relaxed">
                         <div class="flex items-center justify-between gap-2 mb-1">
                             <span class="font-bold">${statusTitle}</span>
-                            ${!isCorrect ? `<button type="button" onclick="retryQuestion(${q.id})" class="text-xs font-semibold underline hover:opacity-80 cursor-pointer">Zkusit otázku znovu</button>` : ""}
+                            <button type="button" onclick="retryQuestion(${q.id})" class="text-xs font-semibold underline hover:opacity-80 cursor-pointer">Zkusit otázku znovu</button>
                         </div>
                         <p>${formatText(q.explanation)}</p>
                     </div>
